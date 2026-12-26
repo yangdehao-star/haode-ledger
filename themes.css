@@ -1,0 +1,263 @@
+/* 豪德记账 - 星夜黄昏主题
+ * 固定使用这一套原创矢量主题，不含任何作品的角色、标志或官方美术素材。
+ */
+
+/* ---------- 配色 ---------- */
+[data-theme="tenki"] {
+  --bg: #eee7f5;
+  --card: rgba(255, 253, 255, 0.88);
+  --topbar: rgba(247, 242, 250, 0.86);
+  --text: #302b46;
+  --sub: #837993;
+  --line: rgba(93, 73, 124, 0.15);
+  --fill: rgba(109, 90, 166, 0.1);
+  --accent: #6d5aa6;
+  --accent-ink: #ffffff;
+  --expense: #d97569;
+  --income: #4f9288;
+  --warn: #d99a43;
+  --head-font: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="tenki"] {
+    --bg: #11152b;
+    --card: rgba(29, 34, 60, 0.9);
+    --topbar: rgba(17, 21, 43, 0.86);
+    --text: #f1ecf8;
+    --sub: #a39ab7;
+    --line: rgba(214, 201, 236, 0.15);
+    --fill: rgba(196, 176, 229, 0.13);
+    --accent: #c1a5e8;
+    --accent-ink: #251d38;
+    --expense: #f09a8d;
+    --income: #7bc8ba;
+    --warn: #f0c477;
+  }
+}
+
+/* ---------- 页面背景与星点 ---------- */
+[data-theme="tenki"] body {
+  background:
+    radial-gradient(ellipse at 8% 88%, rgba(240, 180, 158, 0.42), transparent 44%),
+    radial-gradient(ellipse at 94% 12%, rgba(129, 110, 180, 0.2), transparent 42%),
+    linear-gradient(165deg, #eee7f5 0%, #f7eff4 58%, #f7e9e4 100%);
+  background-attachment: fixed;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="tenki"] body {
+    background:
+      radial-gradient(ellipse at 8% 90%, rgba(162, 94, 115, 0.2), transparent 44%),
+      radial-gradient(ellipse at 90% 4%, rgba(94, 78, 154, 0.28), transparent 45%),
+      linear-gradient(165deg, #11152b 0%, #181b35 60%, #241e34 100%);
+  }
+}
+[data-theme="tenki"] #app { position: relative; isolation: isolate; }
+[data-theme="tenki"] #app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 8% 7%, rgba(109, 90, 166, 0.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 15%, rgba(217, 117, 105, 0.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 73% 4%, rgba(109, 90, 166, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 91% 18%, rgba(217, 117, 105, 0.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 48% 28%, rgba(109, 90, 166, 0.4) 0 1px, transparent 1.6px);
+  background-size: 310px 270px, 390px 330px, 430px 360px, 350px 290px, 470px 390px;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="tenki"] #app::before {
+    opacity: 0.8;
+    background-image:
+      radial-gradient(circle at 8% 7%, #e9dcff 0 1px, transparent 1.7px),
+      radial-gradient(circle at 27% 15%, #f6c9bd 0 1px, transparent 1.7px),
+      radial-gradient(circle at 73% 4%, #d8c7ff 0 1px, transparent 1.7px),
+      radial-gradient(circle at 91% 18%, #f6c9bd 0 1px, transparent 1.7px),
+      radial-gradient(circle at 48% 28%, #e9dcff 0 1px, transparent 1.7px);
+  }
+}
+
+/* ---------- 顶部与风景带 ---------- */
+.topbar { font-family: var(--head-font); }
+.topbar h1 { font-family: var(--head-font); }
+[data-theme="tenki"] .topbar {
+  background: var(--topbar);
+  border-bottom: 1px solid rgba(109, 90, 166, 0.09);
+}
+[data-theme="tenki"] .topbar h1,
+[data-theme="tenki"] .card-title {
+  font-family: var(--head-font);
+  letter-spacing: 1px;
+}
+[data-theme="tenki"] .themeband {
+  position: relative;
+  height: 82px;
+  margin: 2px 12px 14px;
+  border-radius: 15px;
+  background-image: url("../img/tenki-band.svg");
+  background-size: cover;
+  background-position: center 58%;
+  border: 1px solid rgba(255, 244, 222, 0.35);
+  box-shadow: 0 8px 24px rgba(71, 53, 109, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+[data-theme="tenki"] .themeband::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.14), transparent 35%, transparent 70%, rgba(255, 213, 190, 0.1));
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="tenki"] .themeband {
+    border-color: rgba(197, 165, 232, 0.18);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    filter: saturate(0.9) brightness(0.9);
+  }
+}
+
+/* ---------- 卡片与汇总 ---------- */
+[data-theme="tenki"] .card,
+[data-theme="tenki"] .rows,
+[data-theme="tenki"] .list {
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 18px rgba(68, 49, 101, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="tenki"] .card,
+  [data-theme="tenki"] .rows,
+  [data-theme="tenki"] .list {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  }
+}
+.card.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 23px;
+}
+[data-theme="tenki"] .card.hero {
+  background-image:
+    radial-gradient(circle at 94% 0%, rgba(220, 157, 185, 0.25), transparent 46%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 58%);
+}
+.card.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background-image:
+    radial-gradient(circle at 16% 50%, #fff4cf 0 2px, transparent 2.8px),
+    radial-gradient(circle at 84% 50%, #fff4cf 0 1.5px, transparent 2.3px),
+    linear-gradient(90deg, #8070ad, #d695a5 46%, #efbd8e);
+  background-size: 100% 100%;
+}
+[data-theme="tenki"] .card.hero::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 78px;
+  height: 78px;
+  background: url("../img/musubi.svg") center / contain no-repeat;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.card.hero .summary { position: relative; z-index: 1; }
+[data-theme="tenki"] .summary .k { letter-spacing: 1px; }
+[data-theme="tenki"] .dayhead b::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: linear-gradient(135deg, #b28bc5, #e7ad8c);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* ---------- 分类头像 ---------- */
+.avatar,
+.avatar.sm,
+.catgrid .avatar { border-radius: 50%; }
+[data-theme="tenki"] .avatar {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px rgba(109, 90, 166, 0.24);
+}
+[data-theme="tenki"] .avatar::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  background: #ffe8b5;
+  border: 1px solid var(--card);
+  border-radius: 50%;
+}
+
+/* ---------- 预算进度 ---------- */
+[data-theme="tenki"] .bar {
+  background: linear-gradient(90deg, rgba(109, 90, 166, 0.12), rgba(217, 117, 105, 0.1));
+}
+[data-theme="tenki"] .bar i {
+  background: linear-gradient(90deg, #8b74bd, #cf91aa);
+}
+[data-theme="tenki"] .bar.ok i { background: linear-gradient(90deg, #71aaa1, #9cc7ad); }
+[data-theme="tenki"] .bar.warn i { background: linear-gradient(90deg, #dfac67, #ebc585); }
+[data-theme="tenki"] .bar.over i { background: linear-gradient(90deg, #d87e74, #e5a08c); }
+
+/* ---------- 底部导航与按钮 ---------- */
+[data-theme="tenki"] #tabbar {
+  background: var(--topbar);
+  border-top: 1px solid rgba(109, 90, 166, 0.12);
+  backdrop-filter: saturate(150%) blur(20px);
+  -webkit-backdrop-filter: saturate(150%) blur(20px);
+}
+#tabbar .fab {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+[data-theme="tenki"] #tabbar .fab {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #8a73bd, #b77fa7 62%, #dd9a86);
+  box-shadow: 0 7px 18px rgba(109, 90, 166, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+[data-theme="tenki"] #tabbar .fab::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  right: 5px;
+  top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 214, 0.85));
+  transform: rotate(-35deg);
+}
+[data-theme="tenki"] #tabbar .fab svg { position: relative; z-index: 1; }
+.keypad button.done {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn { background: var(--accent); color: var(--accent-ink); }
+.seg button.on { color: var(--text); }
+
+/* ---------- 弹层 ---------- */
+[data-theme="tenki"] .sheet {
+  border: 1px solid var(--line);
+  box-shadow: 0 -10px 40px rgba(51, 37, 82, 0.18);
+}
+[data-theme="tenki"] .sheet::before {
+  content: "";
+  display: block;
+  height: 3px;
+  margin: -18px -18px 14px;
+  background: linear-gradient(90deg, #8070ad, #d695a5 46%, #efbd8e);
+}
